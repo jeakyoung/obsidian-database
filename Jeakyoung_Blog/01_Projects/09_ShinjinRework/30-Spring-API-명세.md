@@ -6,6 +6,9 @@ draft: true
 
 # Spring API 명세 및 원본 업무 연결
 
+### 008 계획현황 단일 출력
+
+`POST /api/drawing-008/planning/output`은 현재 세션의 단말·사업장과 선택한 계획을 확인한 뒤 문서 프린터 역할과 로컬 한글 글꼴로 PDF를 생성한다. `selection.mode=SINGLE`은 일반 및 규격변경 계획 모두 원본 단일 작업지시서 양식을 사용한다. 응답에는 `report`, `device`, Base64 인코딩된 `pdf`가 담긴다. 체크한 계획을 계획일·순번의 연결 문자열 순으로 정렬한다. PDF 작성 성공 후 일반 계획은 발행 수주별 출력수를 반영하고 규격변경은 출력 수량 항목의 기존 횟수 0을 유지한다. 같은 요청 ID의 재시도는 원래 PDF와 응답을 돌려준다. 글꼴 미설정은 HTTP 503 `FONT_NOT_CONFIGURED`다. [보고서 바인딩과 검증](file:///E:/ajk/devgit/shinjin/.rework-desktop-launcher/plan-single/인수.md)
 ### 003·103 완료와 동시 자재 명령
 
 `POST /api/pop/work-baskets/commands`의 FINISH_BASKET은 그룹 전체 지시의 실적을 확정한다. 이후 오래된 버전의 편집은 409 STALE_REVISION이다. 같은 단말의 두 사원이 서로 다른 세션을 사용해, 완료 뒤 현재 버전으로 개별·일괄삭제, 자재 추가·행 삭제·탭 초기화, 반납수량·전체 반납행 저장 및 재완료를 시도했을 때 모두 409이고 그룹의 실원장은 그대로임을 확인했다. 성공한 완료 명령을 원래 사원이 같은 요청 ID로 재전송하면 기존 응답을 반환하며 다른 사원이 ID를 재사용하면 403이다. 앱은 재조회한 실원장의 최종 반납 건수와 수량을 표시한다. 작업자에게 노출되는 다음 스캔은 잔량 0일 때 ORDER_FINISHED를 반환한다. [인수표와 재현 명령](file:///E:/ajk/devgit/shinjin/.team/screen-review/basket-completed/인수.md)
