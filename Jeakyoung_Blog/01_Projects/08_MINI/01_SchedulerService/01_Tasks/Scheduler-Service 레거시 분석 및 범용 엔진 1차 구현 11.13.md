@@ -2,7 +2,6 @@
 title: Scheduler-Service 레거시 분석 및 범용 엔진 1차 구현 11.13
 date: 2026-11-13
 type: 작업
-project: SchedulerService
 status: 완료
 priority: 높음
 assignee:

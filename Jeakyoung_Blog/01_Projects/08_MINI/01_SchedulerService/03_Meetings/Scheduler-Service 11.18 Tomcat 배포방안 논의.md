@@ -2,10 +2,8 @@
 title: Scheduler-Service 11.18 Tomcat 배포방안 논의
 date: 2026-11-18
 type: 회의록
-project: SchedulerService
 status: 완료
-attendees:
-  - 안재경
+attendees: []
 tags: []
 ---
 

@@ -2,7 +2,6 @@
 title: 반복주기 구조화 입력(CronBuilder)과 Quartz cron 변환
 date: 2026-11-18
 type: 기술문서
-project: SchedulerService
 status: 완료
 category: 프론트엔드
 assignee:

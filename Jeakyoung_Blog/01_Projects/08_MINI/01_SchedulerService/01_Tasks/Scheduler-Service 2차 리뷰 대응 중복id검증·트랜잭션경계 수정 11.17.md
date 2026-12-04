@@ -2,7 +2,6 @@
 title: Scheduler-Service 2차 리뷰 대응 중복id검증·트랜잭션경계 수정 11.17
 date: 2026-11-17
 type: 작업
-project: SchedulerService
 status: 완료
 priority: 높음
 assignee:

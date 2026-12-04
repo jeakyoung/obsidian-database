@@ -2,7 +2,6 @@
 title: Scheduler-Service 프론트엔드 디자인 폴리싱 11.17
 date: 2026-11-17
 type: 작업
-project: SchedulerService
 status: 완료
 priority: 보통
 assignee:

@@ -2,7 +2,6 @@
 title: Scheduler-Service 1차 리뷰 대응 SQL인젝션·비밀값마스킹 수정 11.16
 date: 2026-11-16
 type: 작업
-project: SchedulerService
 status: 완료
 priority: 높음
 assignee:

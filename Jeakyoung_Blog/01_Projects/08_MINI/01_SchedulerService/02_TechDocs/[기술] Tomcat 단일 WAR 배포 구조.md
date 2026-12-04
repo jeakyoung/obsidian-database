@@ -2,7 +2,6 @@
 title: Tomcat 단일 WAR 배포 구조
 date: 2026-11-18
 type: 기술문서
-project: SchedulerService
 status: 완료
 category: 배포
 assignee:

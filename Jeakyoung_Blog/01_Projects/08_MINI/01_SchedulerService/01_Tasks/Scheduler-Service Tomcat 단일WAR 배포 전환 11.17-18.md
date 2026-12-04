@@ -2,7 +2,6 @@
 title: Scheduler-Service Tomcat 단일WAR 배포 전환 11.17-18
 date: 2026-11-18
 type: 작업
-project: SchedulerService
 status: 완료
 priority: 매우높음
 assignee:

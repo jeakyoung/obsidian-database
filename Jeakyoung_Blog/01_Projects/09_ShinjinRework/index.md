@@ -1,3 +1,8 @@
+---
+title: index
+date: 2026-11-25
+---
+
 ﻿---
 title: 신진 POP React·Spring 전환
 date: 2026-11-25

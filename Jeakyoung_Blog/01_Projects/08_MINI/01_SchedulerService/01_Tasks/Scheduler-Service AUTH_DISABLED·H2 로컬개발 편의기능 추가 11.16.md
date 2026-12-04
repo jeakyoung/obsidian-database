@@ -2,7 +2,6 @@
 title: Scheduler-Service AUTH_DISABLED·H2 로컬개발 편의기능 추가 11.16
 date: 2026-11-16
 type: 작업
-project: SchedulerService
 status: 완료
 priority: 보통
 assignee:

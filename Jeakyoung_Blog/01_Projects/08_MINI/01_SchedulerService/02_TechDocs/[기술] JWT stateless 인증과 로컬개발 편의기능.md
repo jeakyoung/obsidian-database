@@ -2,7 +2,6 @@
 title: JWT stateless 인증과 로컬개발 편의기능
 date: 2026-11-18
 type: 기술문서
-project: SchedulerService
 status: 완료
 category: 인증·개발편의
 assignee:

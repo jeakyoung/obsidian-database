@@ -2,7 +2,6 @@
 title: Quartz 기반 동적 스케줄 등록·해제 구조
 date: 2026-11-18
 type: 기술문서
-project: SchedulerService
 status: 완료
 category: 스케줄링엔진
 assignee:

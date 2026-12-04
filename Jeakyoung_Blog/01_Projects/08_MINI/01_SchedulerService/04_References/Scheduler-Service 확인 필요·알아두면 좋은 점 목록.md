@@ -2,7 +2,6 @@
 title: Scheduler-Service 확인 필요·알아두면 좋은 점 목록
 date: 2026-11-18
 type: 참고자료
-project: SchedulerService
 status: 진행중
 category: 체크리스트
 tags: []

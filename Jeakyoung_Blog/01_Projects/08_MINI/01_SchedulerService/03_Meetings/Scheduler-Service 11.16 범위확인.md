@@ -2,10 +2,8 @@
 title: Scheduler-Service 11.16 범위확인
 date: 2026-11-16
 type: 회의록
-project: SchedulerService
 status: 완료
-attendees:
-  - 안재경
+attendees: []
 tags: []
 ---
 

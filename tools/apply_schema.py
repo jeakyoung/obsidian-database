@@ -31,6 +31,7 @@ DIR_TYPE = {
 SKIP_DIRS = {"04_VibeCode"}
 
 PROJECT = {
+    "00_AI-TF": "AI-TF",
     "01_IPACK": "IPACK",
     "02_iFrog": "I-Frog",
     "03_ShinJinSM": "신진SM",

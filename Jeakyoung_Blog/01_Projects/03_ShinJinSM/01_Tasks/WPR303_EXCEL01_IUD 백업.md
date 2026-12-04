@@ -1,3 +1,28 @@
+---
+title: WPR303_EXCEL01_IUD 백업
+date: 2026-11-03
+type: 작업
+project: 신진SM
+status: 진행중
+priority: 보통
+assignee: []
+tags: []
+---
+
+# WPR303_EXCEL01_IUD 백업
+
+## 📋 개요
+
+| 항목 | 내용 |
+|:--|:--|
+| **요청자** | — |
+| **요청일** | 2026-11-03 |
+| **대상 시스템** | — |
+| **관련 화면·프로그램** | — |
+
+## 🔍 현상 및 원인
+
+## 🔧 조치 내용
 
 USE [iPlusERP_SJ]
 GO
@@ -352,3 +377,7 @@ ALTER PROC [dbo].[SP_WPR303_EXCEL01_IUD]
 
 
 ![[Pasted image 20261023170849.png|664]]
+
+## ✅ 검증 및 결과
+
+## 🔗 참고

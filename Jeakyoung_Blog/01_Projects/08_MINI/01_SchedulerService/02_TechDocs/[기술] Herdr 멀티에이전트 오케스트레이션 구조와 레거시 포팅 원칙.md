@@ -2,7 +2,6 @@
 title: Herdr 멀티에이전트 오케스트레이션 구조와 레거시 포팅 원칙
 date: 2026-11-18
 type: 기술문서
-project: SchedulerService
 status: 완료
 category: 아키텍처
 assignee:

@@ -2,7 +2,6 @@
 title: 스케줄당 대상DB 다중 선택과 부분실패 처리
 date: 2026-11-18
 type: 기술문서
-project: SchedulerService
 status: 완료
 category: 스케줄링엔진
 assignee:

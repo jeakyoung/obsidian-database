@@ -2,10 +2,8 @@
 title: Scheduler-Service 11.13 레거시 포팅 방향 교정
 date: 2026-11-13
 type: 회의록
-project: SchedulerService
 status: 완료
-attendees:
-  - 안재경
+attendees: []
 tags: []
 ---
 

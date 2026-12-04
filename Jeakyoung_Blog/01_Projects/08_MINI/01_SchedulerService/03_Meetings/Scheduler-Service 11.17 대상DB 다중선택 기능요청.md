@@ -2,10 +2,8 @@
 title: Scheduler-Service 11.17 대상DB 다중선택 기능요청
 date: 2026-11-17
 type: 회의록
-project: SchedulerService
 status: 완료
-attendees:
-  - 안재경
+attendees: []
 tags: []
 ---
 
