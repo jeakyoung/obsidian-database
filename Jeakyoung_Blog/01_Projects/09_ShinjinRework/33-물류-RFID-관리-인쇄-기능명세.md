@@ -6,18 +6,6 @@ draft: true
 
 # 물류·RFID·관리·출력 폼별 이관 검토
 
-## 📋 개요
-
-| 항목 | 내용 |
-|:--|:--|
-| **용도** | — |
-| **대상 시스템** | — |
-| **최종 확인일** | 2026-11-26 |
-
-## ⚙️ 환경 및 전제
-
-## 📖 상세 내용
-
 원본 네 프로젝트의 폼 28개와 각 폼 내부 목록·편집·대화상자·보고서 분기를 실제 전환 working tree와 대조했다. POPLGS 12개, POPRFID 9개, POPMANAGEMENT 3개, POPPRINT 4개다. 프로젝트의 Properties 자동생성 파일과 일반 클래스는 폼 수에서 제외했다. 아래 링크의 줄 번호는 조사 시점 작업 트리 기준이다.
 
 **우선 차이.** 발주입고의 날짜 일괄 반영, 간편이송의 사업장 간/동일 사업장 분기, RFID 매칭 해제와 실사진 적재, 작업지시서의 수주 선택·삭제·출력횟수 갱신, 사원번호 인쇄의 추가 권한 확인이 웹에 그대로 이관되지 않았다. 출하 완료/삭제처럼 이벤트가 남아 있어도 버튼이 숨겨진 경로는 별도로 표시했다.
@@ -26,9 +14,9 @@ draft: true
 
 **DB 인계 경계.** 현재는 연결 전이다. 조사 대상은 저장소에 있는 정의 파일과 C# 호출부다. 운영 설치 버전·권한·실제 데이터는 미확인이다. 기존 MSSQL 프로시저·트리거·함수 및 기타 로직의 생성·수정·삭제와 운영 쓰기 호출은 범위 밖이다. Spring 데모 메모리 저장 결과가 운영 SP 검증을 대신하지 않는다. 호출 위치별 계약과 정의 근거는 문서 뒤에 있다.
 
-### POPLGS
+## POPLGS
 
-#### frmItemKind3 · 출하 품목유형 선택
+### frmItemKind3 · 출하 품목유형 선택
 
 **진입.** `POPLGS/frmLogistics6.cs:2892`. 출하 필터에서 유형 코드·명칭을 여러 개 체크한다. 저장은 호출 폼에 선택 목록 반환, 닫기·취소는 적용 중단이다.
 
@@ -40,7 +28,7 @@ draft: true
 
 **원본 이벤트.** `POPLGS/frmItemKind3.cs:42` · `POPLGS/frmItemKind3.cs:60` · `POPLGS/frmItemKind3.cs:36`
 
-#### frmLogistics1 · 공장이송의뢰
+### frmLogistics1 · 공장이송의뢰
 
 **진입.** `MainMenu/frmMenu.cs:692`. 출고·입고 사업장/창고, 의뢰일, 품목유형·재질·치수를 지정한다. 재고 조회→행 추가·적용→저장하며 기존 의뢰의 행/의뢰 삭제가 분리돼 있다.
 
@@ -54,7 +42,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPLGS/frmLogistics1.cs:886` · `POPLGS/frmLogistics1.cs:918` · `POPLGS/frmLogistics1.cs:1065` · `POPLGS/frmLogistics1.cs:1105` · `POPLGS/frmLogistics1.cs:1199` · `POPLGS/frmLogistics1.cs:1290` · `POPLGS/frmLogistics1.cs:1325`
 
-#### frmLogistics2 · 기존 공장이송출고
+### frmLogistics2 · 기존 공장이송출고
 
 **진입.** `MainMenu/frmMenu.cs:707`. 의뢰·사업장·창고로 조회해 기출고/잔량을 보고 재고 위치를 적용, 출고량 저장 또는 삭제한다.
 
@@ -70,7 +58,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPLGS/frmLogistics2.cs:766` · `POPLGS/frmLogistics2.cs:799` · `POPLGS/frmLogistics2.cs:917` · `POPLGS/frmLogistics2.cs:955`
 
-#### frmLogistics3 · 공장이송입고
+### frmLogistics3 · 공장이송입고
 
 **진입.** `MainMenu/frmMenu.cs:722`. 미입고 출고 목록·출고품목과 기존 입고 목록·입고품목을 별도 조회한다. 선택 출고를 입고 저장하고 기존 입고 행의 삭제 버튼을 처리한다.
 
@@ -82,7 +70,7 @@ draft: true
 
 **원본 이벤트.** `POPLGS/frmLogistics3.cs:1519` · `POPLGS/frmLogistics3.cs:105` · `POPLGS/frmLogistics3.cs:228` · `POPLGS/frmLogistics3.cs:1032` · `POPLGS/frmLogistics3.cs:1410` · `POPLGS/frmLogistics3.cs:1037` · `POPLGS/frmLogistics3.cs:1003` · `POPLGS/frmLogistics3.cs:36` · `POPLGS/frmLogistics3.cs:48`
 
-#### frmLogistics4 · ESCO 입고
+### frmLogistics4 · ESCO 입고
 
 **진입.** `MainMenu/frmMenu.cs:736`. 출하 문서 입력 후 Enter로 상세를 읽고 입고 창고·일자와 행을 확인한다. Clear는 입력 초기화, 저장은 ESCO 생성과 후속 반영을 트랜잭션으로 처리한다.
 
@@ -94,7 +82,7 @@ draft: true
 
 **원본 이벤트.** `POPLGS/frmLogistics4.cs:415` · `POPLGS/frmLogistics4.cs:127` · `POPLGS/frmLogistics4.cs:122` · `POPLGS/frmLogistics4.cs:227` · `POPLGS/frmLogistics4.cs:28`
 
-#### frmLogistics5 · 재고이동
+### frmLogistics5 · 재고이동
 
 **진입.** `MainMenu/frmMenu.cs:750`. 기존 처리번호를 불러오거나 신규로 여러 행을 추가한다. 행별 출고·입고 창고/위치와 재고·이동량을 정한 뒤 저장·삭제한다.
 
@@ -110,7 +98,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPLGS/frmLogistics5.cs:836` · `POPLGS/frmLogistics5.cs:879` · `POPLGS/frmLogistics5.cs:912` · `POPLGS/frmLogistics5.cs:968` · `POPLGS/frmLogistics5.cs:1059` · `POPLGS/frmLogistics5.cs:1099`
 
-#### frmLogistics6 · 출하
+### frmLogistics6 · 출하
 
 **진입.** `MainMenu/frmMenu.cs:765`. 포장일·거래처·수주·작업반·품목유형·재질·이월 조건으로 후보를 조회한다. 상단 후보 선택→적용→하단 출하 목록 저장·삭제, 인쇄와 자동인쇄가 있다. 완료/완료삭제 컨트롤은 Designer에서 숨김이다.
 
@@ -126,7 +114,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPLGS/frmLogistics6.cs:2690` · `POPLGS/frmLogistics6.cs:3550`
 
-#### frmLogistics7 · 발주입고
+### frmLogistics7 · 발주입고
 
 **진입.** `MainMenu/frmMenu.cs:779`. 지정일 발주입고 내역·반영 여부를 조회한다. 저장은 로그인 사업장을 ERP 사업장으로 매핑한 뒤 같은 시작·종료 날짜로 일괄 반영을 호출한다.
 
@@ -140,7 +128,7 @@ draft: true
 
 일자 일괄의 호출 근거 `POPLGS/frmLogistics7.cs:105`
 
-#### frmLogistics8 · 간편공장이송
+### frmLogistics8 · 간편공장이송
 
 **진입.** `MainMenu/frmMenu.cs:793`. 자재 목록에서 규격·재고를 찾고 적용 목록에 수량을 추가·삭제한다. 출발/도착 사업장 조건에 따라 사업장 이동과 창고 이동 저장을 분기한다.
 
@@ -156,7 +144,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPLGS/frmLogistics8.cs:510` · `POPLGS/frmLogistics8.cs:882`
 
-#### frmLogistics9 · 공장이송출고
+### frmLogistics9 · 공장이송출고
 
 **진입.** `MainMenu/frmMenu.cs:808`. 출고요청 목록/품목, 출고 목록/품목, 자동 입고 여부를 확인한다. 행 선택·저장·삭제와 출고목록 출력이 분리돼 있다.
 
@@ -170,7 +158,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPLGS/frmLogistics9.cs:2145`
 
-#### frmWorkcenter · 출하 작업반 선택
+### frmWorkcenter · 출하 작업반 선택
 
 **진입.** `POPLGS/frmLogistics6.cs:2907`. 작업반 코드·명칭 목록을 조회해 선택 결과를 출하 필터로 반환한다. 닫기·취소 시 적용하지 않는다.
 
@@ -182,7 +170,7 @@ draft: true
 
 **원본 이벤트.** `POPLGS/frmWorkcenter.cs:125` · `POPLGS/frmWorkcenter.cs:143` · `POPLGS/frmWorkcenter.cs:37`
 
-#### WaitForm1 · 물류 조회·저장 대기창
+### WaitForm1 · 물류 조회·저장 대기창
 
 **진입.** `POPLGS/frmLogistics1.cs:1867` · `POPLGS/frmLogistics3.cs:605` · `POPLGS/frmLogistics6.cs:155` · `POPLGS/frmLogistics7.cs:69` · `POPLGS/frmLogistics8.cs:540` · `POPLGS/frmLogistics9.cs:474`. 호출 폼이 caption/description을 설정하고 작업 종료 시 닫는다. 독립 입력·업무 저장·인쇄 기능이 없다.
 
@@ -194,9 +182,9 @@ draft: true
 
 **원본 이벤트.** `POPLGS/WaitForm1.cs:12`
 
-### POPRFID
+## POPRFID
 
-#### FrmNumericKeyPad · RFID 번호 입력
+### FrmNumericKeyPad · RFID 번호 입력
 
 **진입.** `POPRFID/FrmPalletBox.cs:691` · `POPRFID/FrmPalletMatch.cs:647` · `POPRFID/FrmTagInOutReg.cs:398`. 숫자·한 글자 지움·전체 지움·적용·취소와 최대 자릿수를 가진 모달이다.
 
@@ -208,7 +196,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmNumericKeyPad.cs:93` · `POPRFID/FrmNumericKeyPad.cs:52` · `POPRFID/FrmNumericKeyPad.cs:76` · `POPRFID/FrmNumericKeyPad.cs:34` · `POPRFID/FrmNumericKeyPad.cs:118`
 
-#### FrmPalletBox · 파렛트 적재
+### FrmPalletBox · 파렛트 적재
 
 **진입.** `MainMenu/frmMenu.cs:960`. 파렛트·태그·출고처·포장일을 입력한다. 촬영/카메라 전환/사진 확정과 적재 저장·전송 진행 표시가 별도다.
 
@@ -220,7 +208,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmPalletBox.cs:171` · `POPRFID/FrmPalletBox.cs:689` · `POPRFID/FrmPalletBox.cs:94` · `POPRFID/FrmPalletBox.cs:202` · `POPRFID/FrmPalletBox.cs:485` · `POPRFID/FrmPalletBox.cs:554` · `POPRFID/FrmPalletBox.cs:181` · `POPRFID/FrmPalletBox.cs:76`
 
-#### FrmPalletMatch · 파렛트 매칭
+### FrmPalletMatch · 파렛트 매칭
 
 **진입.** `MainMenu/frmMenu.cs:942`. 사업장·유형·상태 목록, RFID로 찾기, 선택행 태그·파렛트 저장. 삭제 이벤트는 기존 파렛트의 태그 코드를 해제한다.
 
@@ -232,7 +220,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmPalletMatch.cs:645` · `POPRFID/FrmPalletMatch.cs:583` · `POPRFID/FrmPalletMatch.cs:635` · `POPRFID/FrmPalletMatch.cs:363` · `POPRFID/FrmPalletMatch.cs:625` · `POPRFID/FrmPalletMatch.cs:315` · `POPRFID/FrmPalletMatch.cs:444` · `POPRFID/FrmPalletMatch.cs:58`
 
-#### FrmPhoto · RFID 사진 보기
+### FrmPhoto · RFID 사진 보기
 
 **진입.** `POPRFID/FrmRfidNoScan.cs:591` · `POPRFID/FrmTagInOutList.cs:280`. 스캔 창 또는 입출고 이력에서 사진을 열고 읽은 이미지에 입/출 도장을 그린다. 닫기는 부모로 복귀한다.
 
@@ -246,7 +234,7 @@ draft: true
 
 이미지 읽기 및 도장 근거 `POPRFID/FrmPhoto.cs:148` · `POPRFID/FrmPhoto.cs:216`
 
-#### FrmProgress · 사진 전송 진행창
+### FrmProgress · 사진 전송 진행창
 
 **진입.** `POPRFID/FrmPalletBox.cs:593`. 파렛트 적재 저장 과정에서 전송 진행률을 전달받는 WaitForm이다. 독립 저장·삭제·출력 없음.
 
@@ -258,7 +246,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmProgress.cs:12`
 
-#### FrmRfidNoScan · RFID 스캔 대화상자
+### FrmRfidNoScan · RFID 스캔 대화상자
 
 **진입.** `POPRFID/FrmPalletBox.cs:175` · `POPRFID/FrmPalletMatch.cs:629` · `POPRFID/FrmTagInOutReg.cs:68` · `POPRFID/FrmTagReg.cs:175`. 호출 유형별 태그번호·ID와 바코드를 수집하고 중복/존재 여부를 검사한다. 닫을 때 결과에 따라 OK/Cancel, 사진창 호출도 있다.
 
@@ -270,7 +258,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmRfidNoScan.cs:149` · `POPRFID/FrmRfidNoScan.cs:175` · `POPRFID/FrmRfidNoScan.cs:589` · `POPRFID/FrmRfidNoScan.cs:83` · `POPRFID/FrmRfidNoScan.cs:88`
 
-#### FrmTagInOutList · 입출고 현황
+### FrmTagInOutList · 입출고 현황
 
 **진입.** `MainMenu/frmMenu.cs:996`. 사업장·기간·자동 새로고침, 목록 더블클릭 사진, 수동등록 화면 호출이 있다.
 
@@ -282,7 +270,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmTagInOutList.cs:255` · `POPRFID/FrmTagInOutList.cs:169` · `POPRFID/FrmTagInOutList.cs:186` · `POPRFID/FrmTagInOutList.cs:250` · `POPRFID/FrmTagInOutList.cs:103`
 
-#### FrmTagInOutReg · 입출고 수동등록
+### FrmTagInOutReg · 입출고 수동등록
 
 **진입.** `MainMenu/frmMenu.cs:978`. 태그 또는 파렛트 조회 후 입출처·일시를 확인하고 입고·출고 버튼을 구분한다.
 
@@ -294,7 +282,7 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmTagInOutReg.cs:185` · `POPRFID/FrmTagInOutReg.cs:254` · `POPRFID/FrmTagInOutReg.cs:180` · `POPRFID/FrmTagInOutReg.cs:170` · `POPRFID/FrmTagInOutReg.cs:64` · `POPRFID/FrmTagInOutReg.cs:396` · `POPRFID/FrmTagInOutReg.cs:387`
 
-#### FrmTagReg · TAG 등록
+### FrmTagReg · TAG 등록
 
 **진입.** `MainMenu/frmMenu.cs:924`. 사업장·등록기간으로 관리번호/태그 ID/사용여부를 조회하고 스캔 후 저장한다.
 
@@ -306,9 +294,9 @@ draft: true
 
 **원본 이벤트.** `POPRFID/FrmTagReg.cs:181` · `POPRFID/FrmTagReg.cs:293` · `POPRFID/FrmTagReg.cs:171` · `POPRFID/FrmTagReg.cs:69`
 
-### POPMANAGEMENT
+## POPMANAGEMENT
 
-#### frmExpendables · 소모품 목록·신청재고·최근 1개월 신청내역
+### frmExpendables · 소모품 목록·신청재고·최근 1개월 신청내역
 
 **진입.** `MainMenu/frmMenu.cs:824`. Designer 604–608행에서 탭을 page1, page3, page2 순으로 추가한다. gc1/gv1은 선택 출고, gc3/gv3는 작업장 신청재고의 행별 반납, gc2/gv2는 최근 1개월 신청내역에서 선택 재출고를 처리한다.
 
@@ -329,7 +317,7 @@ draft: true
 **외부 선택창·보고서 호출.** `POPMANAGEMENT/frmExpendables.cs:253`
 
 
-#### frmProduction · 최종생산조회
+### frmProduction · 최종생산조회
 
 **진입.** `MainMenu/frmMenu.cs:860`. 작업지시번호를 Enter로 누적 조회하고 Clear와 All Clear를 구분한다. 작업 한 건을 2행으로 묶은 표시 그리드를 선택 경로에 XLSX로 저장한다. 원본 내보내기는 합계 행을 생성하지 않는다.
 
@@ -341,7 +329,7 @@ draft: true
 
 **원본 이벤트.** `POPMANAGEMENT/frmProduction.cs:196` · `POPMANAGEMENT/frmProduction.cs:203` · `POPMANAGEMENT/frmProduction.cs:104` · `POPMANAGEMENT/frmProduction.cs:209` · `POPMANAGEMENT/frmProduction.cs:35`
 
-#### frmRepair · 설비 수리내역
+### frmRepair · 설비 수리내역
 
 **진입.** `MainMenu/frmMenu.cs:842`. 기간과 완료조건으로 설비·이슈·발생/해결자·시간·결과를 조회한다. 이 메뉴의 폼에는 수리 요청 작성·저장 버튼이 없다.
 
@@ -353,9 +341,9 @@ draft: true
 
 **원본 이벤트.** `POPMANAGEMENT/frmRepair.cs:186` · `POPMANAGEMENT/frmRepair.cs:37`
 
-### POPPRINT
+## POPPRINT
 
-#### frmMaterialOption · 재질 선택
+### frmMaterialOption · 재질 선택
 
 **진입.** `POPLGS/frmLogistics6.cs:2876` · `POPPRINT/frmWorkPrint.cs:3460`. 작업지시서와 출하 양쪽에서 기존 선택을 넘겨 열고 사용/재질코드·명을 체크한다. OK일 때만 목록과 코드를 호출자에 반환한다.
 
@@ -367,7 +355,7 @@ draft: true
 
 **원본 이벤트.** `POPPRINT/frmMaterialOption.cs:45` · `POPPRINT/frmMaterialOption.cs:63` · `POPPRINT/frmMaterialOption.cs:38`
 
-#### frmOpmanBarCode · 사원번호 인쇄
+### frmOpmanBarCode · 사원번호 인쇄
 
 **진입.** `MainMenu/frmMenu.cs:906`. 메뉴에서 비밀번호 확인 후 진입한다. 사업장/부서/사원을 조회·선택해 바코드 또는 QR 리포트 미리보기를 연다.
 
@@ -383,7 +371,7 @@ draft: true
 
 **외부 선택창·보고서 호출.** `POPPRINT/frmOpmanBarCode.cs:195` · `POPPRINT/frmOpmanBarCode.cs:322`
 
-#### frmProductOption · 계정구분
+### frmProductOption · 계정구분
 
 **진입.** `POPPRINT/frmWorkPrint.cs:4042`. 작업지시서의 계정구분에서 기존 목록을 열어 코드 다중선택→저장/취소로 부모 필터를 갱신한다.
 
@@ -395,7 +383,7 @@ draft: true
 
 **원본 이벤트.** `POPPRINT/frmProductOption.cs:40` · `POPPRINT/frmProductOption.cs:58` · `POPPRINT/frmProductOption.cs:33`
 
-#### frmWorkPrint · 작업지시서 조회·양식 선택·출력
+### frmWorkPrint · 작업지시서 조회·양식 선택·출력
 
 **진입.** `MainMenu/frmMenu.cs:878`. 수주일·작업반·재질·계정·출력/완료 여부로 조회하고 거래처 행으로 필터링한다. 선택/취소 뒤 Single·Multiple·Multiple1·Multiple2·Multiple3로 분기한다. 수주삭제와 출력 횟수 반영도 별도 이벤트다.
 
@@ -420,13 +408,13 @@ cPrint3 구현도 남아 있다. 현재 출력 선택 이벤트의 Multiple3 호
 
 **외부 선택창·보고서 호출.** `POPPRINT/frmWorkPrint.cs:598` · `POPPRINT/frmWorkPrint.cs:1041` · `POPPRINT/frmWorkPrint.cs:1240` · `POPPRINT/frmWorkPrint.cs:1803` · `POPPRINT/frmWorkPrint.cs:2352` · `POPPRINT/frmWorkPrint.cs:2939` · `POPPRINT/frmWorkPrint.cs:3493`
 
-### 메뉴에서 숨긴 경로와 프로젝트 밖의 보조 경계
+## 메뉴에서 숨긴 경로와 프로젝트 밖의 보조 경계
 
 물류 구형 출고, 관리 불량내역·설비 수리의뢰, 인쇄 재고 라벨은 원본 부모 타일이 숨김이다. 웹의 포장 라벨 PDF를 원본 재고 라벨 메뉴 완료로 집계하지 않았다. `MainMenu/frmMenu.Designer.cs:775` · `MainMenu/frmMenu.Designer.cs:1293` · `MainMenu/frmMenu.Designer.cs:1325` · `MainMenu/frmMenu.Designer.cs:1436`
 
 COMMON의 수주 스캔·양식 선택·사업장/창고/위치/의뢰번호/재질 선택창, REPORT 양식은 위 호출 폼 아래에 연결했다. POPRFID의 UploadFTP는 폼 외부 파일 전송 클래스다. 전송/삭제·실물 촬영을 이번 검증에서 호출하지 않았다. POPRFID와 POPPRINT의 Program.cs 안에 주석으로 남은 독립 실행 예시는 메뉴 진입 근거에서 제외했다.
 
-### 기존 MSSQL 호출 계약 · 연결 전 인계
+## 기존 MSSQL 호출 계약 · 연결 전 인계
 
 Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), 순서와 방향이 있는 인수, 결과셋/OUT, 트랜잭션 경계와 재시도 규칙이다. 아래 목록은 C#에 남은 실행 문자열과 CommandType.StoredProcedure를 정적으로 추적했다. 정의는 원본 SQL 폴더의 스크립트만 대조했다. 여러 정의·롤백본이 있어도 운영 버전을 지정하지 않았다. 표의 호출부 인수는 코드에서 식별한 이름이며 SQL Server의 정식 타입·길이·기본값을 보증하지 않는다. 동적 문자열·분기·공통 helper 안의 호출은 링크 원문에서 재확인이 필요하다.
 
@@ -441,13 +429,13 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 
 **아래 정의 링크의 의미.** 저장소 SQL 스크립트에 CREATE/ALTER 본문이 있는 위치다. DROP/CREATE·롤백·진단 스크립트는 모두 읽기만 했다. 호출 뒤의 행셋/스칼라/실행 표시는 클라이언트가 소비하는 방식이다. 정의 미확인 호출의 RETURN 값, 업무 오류 코드, 트리거 연쇄 효과와 격리 수준은 미확정으로 둔다.
 
-#### frmItemKind3의 명시적 SP 호출
+### frmItemKind3의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPLGS/frmItemKind3.cs:156` | @FACTORY_CODE | `POPLGS/frmItemKind3.cs:165` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics1의 명시적 SP 호출
+### frmLogistics1의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -463,7 +451,7 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics1.cs:2002` | @P_NO_GIREQ, @P_CD_PLANT, @P_CD_GIPLANT, @P_CD_COMPANY, @P_DT_GIREQ, @P_FG_GIREQ, @P_FG_GI, @P_CD_DEPT, @P_NO_EMP, @P_DC50_PO, @P_CD_PARTNER, @P_DC_RMK2, @P_GI_PARTNER, @P_YN_APP, @P_CD_USERDEF1, @P_TXT_USERDEF1 | `POPLGS/frmLogistics1.cs:2042` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics1.cs:2131` | @P_NO_GIREQ, @P_NO_LINE, @P_CD_PLANT, @P_CD_COMPANY, @P_CD_ITEM, @P_DT_DELIVERY, @P_QT_GIREQ, @P_QT_GI, @P_CD_SL, @P_CD_GRSL, @P_NM_CUST_DLV, @P_CD_ZIP, @P_ADDR1, @P_ADDR2, @P_NO_TEL_D1, @P_NO_TEL_D2, @P_TP_DLV, @P_DC_REQ, @P_FG_TRACK_L, @P_CD_WC, @P_CD_WCOP, @P_QT_PO_MM, @P_ID_INSERT_EMP, @P_ID_INSERT, @P_CD_WORKITEM, @P_QT_WORK, @P_CD_PJT, @P_SEQ_PROJECT, @P_QT_WEIGHT, @P_UNIT_WEIGHT, @P_TP_DLV_DUE, @P_CD_EXCH, @P_RT_EXCH, @P_UM, @P_UM_EX, @P_UM_EX_PSO, @P_AM, @P_AM_EX, @P_DT_REC, @P_DC_RMK, @P_NO_SO, @P_SEQ_SO, @P_SEQ_MGMT, @P_NO_WBS, @P_NO_CBS, @P_NO_LOT_DISP, @P_NO_MREQ, @P_NO_MREQLINE, @P_NO_LINE_PJTBOM, @P_QT_MGREQ, @P_FG_POST, @P_GI_PARTNER, @P_CD_ITEM_REF, @P_YN_PICKING, @P_FG_GUBUN, @P_NO_ORDER, @P_NM_CUST, @P_NO_TEL1, @P_NO_TEL2, @P_DLV_TXT_USERDEF1, @P_DLV_CD_USERDEF1, @P_CD_USERDEF3, @P_NO_LINK, @P_NO_LINE_LINK, @P_CD_CC, @P_NM_USERDEF1, @P_NM_USERDEF2, @P_DATE_USERDEF1, @P_CD_GRPLANT, @P_TXT_USERDEF1, @P_NUM_USERDEF1, @P_NUM_USERDEF2, @P_NO_WO, @P_TXT_USERDEF2, @P_NUM_USERDEF3, @P_CD_USERDEF4, @P_TXT_USERDEF3, @P_TXT_USERDEF4 | `POPLGS/frmLogistics1.cs:2295` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics2의 명시적 SP 호출
+### frmLogistics2의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -473,7 +461,7 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics2.cs:176` | @factory_code, @output_no, @output_req_no, @mat_seq, @material_code | 분기·공통 실행부 참조 | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics2.cs:183` | @factory_code, @output_no, @output_req_no, @mat_seq, @material_code | `POPLGS/frmLogistics2.cs:197` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics3의 명시적 SP 호출
+### frmLogistics3의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -489,7 +477,7 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics3.cs:1450` | @FACTORY_CODE, @NO_IO | `POPLGS/frmLogistics3.cs:1460` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics3.cs:1472` | @P_NO_IO, @P_CD_COMPANY | `POPLGS/frmLogistics3.cs:1483` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics4의 명시적 SP 호출
+### frmLogistics4의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -500,13 +488,13 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics4.cs:316` | @P_CD_SL, @P_CD_PLANT, @P_CD_COMPANY, @P_CD_ITEM, @P_DT_FR, @P_DT_TO | `POPLGS/frmLogistics4.cs:334` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics4.cs:369` | @P_CD_COMPANY, @P_NO_GI_E, @OPMAN_CODE, @OPMAN_DEPT, @OPTIME | `POPLGS/frmLogistics4.cs:385` | `SQL/FIX_SP_POP_ESCO_AUTO_20261120.sql:28` · `SQL/ROLLBACK_SP_POP_ESCO_AUTO_20261120.sql:10` / 복수 스크립트, 설치본 미확정 |
 
-#### frmLogistics5의 명시적 SP 호출
+### frmLogistics5의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPLGS/frmLogistics5.cs:66` | @factory_code, @output_no | `POPLGS/frmLogistics5.cs:77` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics6의 명시적 SP 호출
+### frmLogistics6의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -547,14 +535,14 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics6.cs:4450` | @PLANT_CODE, @SHIPPING_NO | `POPLGS/frmLogistics6.cs:4463` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics6.cs:4532` | @CUSTOMER_CODE, @SA_CUSTOMER_CODE | `POPLGS/frmLogistics6.cs:4543` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics7의 명시적 SP 호출
+### frmLogistics7의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPLGS/frmLogistics7.cs:105` | @CD_COMPANY, @CD_PLANT, @DT_FROM, @DT_TO | `POPLGS/frmLogistics7.cs:119` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics7.cs:192` | @CD_COMPANY, @CD_PLANT, @DT_FROM, @DT_TO | `POPLGS/frmLogistics7.cs:207` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics8의 명시적 SP 호출
+### frmLogistics8의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -572,7 +560,7 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics8.cs:2411` | @P_NO_IO, @P_CD_COMPANY, @P_CD_PLANT, @P_CD_PARTNER, @P_FG_TRANS, @P_YN_RETURN, @P_DT_IO, @P_GI_PARTNER, @P_CD_DEPT, @P_NO_EMP, @P_DC_RMK, @P_ID_INSERT, @P_CD_QTIOTP | `POPLGS/frmLogistics8.cs:2443` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics8.cs:2559` | @YN_RETURN, @NO_IO, @NO_IOLINE, @CD_COMPANY, @CD_PLANT, @CD_SL, @DT_IO, @CD_QTIOTP, @CD_ITEM, @QT_GOOD_INV, @QT_REJECT_INV, @NO_EMP, @CD_SL_REF, @YN_AM, @NO_ISURCV, @NO_ISURCVLINE, @NO_PSO_MGMT, @NO_PSOLINE_MGMT, @FLAG, @NO_GIREQ, @NO_LINE, @QT_UNIT_PO, @P_NO_POP, @P_NO_POP_LINE, @P_CD_PARTNER, @P_DC_RMK, @P_CD_PROJECT, @P_SEQ_PROJECT, @P_DC_RMK1, @P_NO_WBS, @P_NO_CBS, @P_NO_IO_MGMT, @P_NO_IOLINE_MGMT, @P_NO_MREQ, @P_NO_MREQLINE, @P_GI_PARTNER, @P_CD_ITEM_REF, @P_NO_TRACK, @P_NO_TRACKLINE, @P_CD_USERDEF1, @P_CD_USERDEF2, @P_NM_USERDEF1, @P_NM_USERDEF2, @P_DATE_USERDEF1, @P_NUM_USERDEF1, @P_DT_DELIVERY, @P_FG_TRACK, @P_CD_USERDEF3, @P_CD_USERDEF4, @P_CD_USERDEF5, @P_ID_INSERT, @P_NUM_USERDEF2, @P_TXT_USERDEF1, @P_TXT_USERDEF2 | `POPLGS/frmLogistics8.cs:2673` | 이 조사에서 본문 미확인 |
 
-#### frmLogistics9의 명시적 SP 호출
+### frmLogistics9의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -592,20 +580,20 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPLGS/frmLogistics9.cs:2029` | @P_NO_IO, @P_CD_COMPANY, @P_ID_DELETE | `POPLGS/frmLogistics9.cs:2043` | 이 조사에서 본문 미확인 |
 | `POPLGS/frmLogistics9.cs:2168` | @P_CD_COMPANY, @P_DT_START, @P_DT_END, @P_CD_PLANT, @P_처리여부, @P_NO_EMP, @P_FG_GIREQ, @P_FG_GI, @P_CD_GISL, @P_CD_GRPLANT, @P_CDGRSL, @P_SEARCH_FILTER, @P_DT_SEL, @P_TAB_INDEX, @P_CD_BGACCT, @P_SEARCH_FILTER_1, @P_SEARCH_FILTER_2, @P_CD_PARTNER, @P_GRP_MFG, @P_GI_PARTNER, @P_확정여부, @P_FG_LANG, @P_CD_ITEM, @P_CD_PJT | `POPLGS/frmLogistics9.cs:2203` | 이 조사에서 본문 미확인 |
 
-#### frmWorkcenter의 명시적 SP 호출
+### frmWorkcenter의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPLGS/frmWorkcenter.cs:83` | @FACTORY_CODE, @PLANT_CODE | `POPLGS/frmWorkcenter.cs:94` | 이 조사에서 본문 미확인 |
 
-#### FrmPalletBox의 명시적 SP 호출
+### FrmPalletBox의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPRFID/FrmPalletBox.cs:408` | @TODAY | `POPRFID/FrmPalletBox.cs:410` | 이 조사에서 본문 미확인 |
 | `POPRFID/FrmPalletBox.cs:707` | @PALLET_CODE | `POPRFID/FrmPalletBox.cs:709` | 이 조사에서 본문 미확인 |
 
-#### FrmPalletMatch의 명시적 SP 호출
+### FrmPalletMatch의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -618,13 +606,13 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPRFID/FrmPalletMatch.cs:486` | @RFID_TAG_ID | `POPRFID/FrmPalletMatch.cs:491` | 이 조사에서 본문 미확인 |
 | `POPRFID/FrmPalletMatch.cs:663` | @PALLET_CODE | `POPRFID/FrmPalletMatch.cs:668` | 이 조사에서 본문 미확인 |
 
-#### FrmPhoto의 명시적 SP 호출
+### FrmPhoto의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPRFID/FrmPhoto.cs:162` | @IO_NO | `POPRFID/FrmPhoto.cs:164` | 이 조사에서 본문 미확인 |
 
-#### FrmRfidNoScan의 명시적 SP 호출
+### FrmRfidNoScan의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -637,14 +625,14 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPRFID/FrmRfidNoScan.cs:536` | @RFID_TAG_ID | `POPRFID/FrmRfidNoScan.cs:538` | 이 조사에서 본문 미확인 |
 | `POPRFID/FrmRfidNoScan.cs:567` | @RFID_TAG_ID | `POPRFID/FrmRfidNoScan.cs:569` | 이 조사에서 본문 미확인 |
 
-#### FrmTagInOutList의 명시적 SP 호출
+### FrmTagInOutList의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPRFID/FrmTagInOutList.cs:135` | 호출부 참조 | `POPRFID/FrmTagInOutList.cs:137` | 이 조사에서 본문 미확인 |
 | `POPRFID/FrmTagInOutList.cs:207` | @SDATE, @EDATE, @PLANT_CODE | `POPRFID/FrmTagInOutList.cs:214` | 이 조사에서 본문 미확인 |
 
-#### FrmTagInOutReg의 명시적 SP 호출
+### FrmTagInOutReg의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -655,14 +643,14 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPRFID/FrmTagInOutReg.cs:451` | PALLET_CODE | `POPRFID/FrmTagInOutReg.cs:454` | 이 조사에서 본문 미확인 |
 | `POPRFID/FrmTagInOutReg.cs:488` | @BOX_NO | `POPRFID/FrmTagInOutReg.cs:490` | 이 조사에서 본문 미확인 |
 
-#### FrmTagReg의 명시적 SP 호출
+### FrmTagReg의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPRFID/FrmTagReg.cs:86` | 호출부 참조 | `POPRFID/FrmTagReg.cs:88` | 이 조사에서 본문 미확인 |
 | `POPRFID/FrmTagReg.cs:314` | @SDATE, @EDATE, @PLANT_CODE | `POPRFID/FrmTagReg.cs:321` | 이 조사에서 본문 미확인 |
 
-#### frmExpendables의 명시적 SP 호출
+### frmExpendables의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -676,32 +664,32 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPMANAGEMENT/frmExpendables.cs:913` | @FACTORY_CODE, @PLANT_CODE, @MATERIAL_FLAG, @ITEM_KIND1, @ITEM_KIND2, @WAREHOUSE_CODE, @SYSTEM_LOT_NO, @MATERIAL_CODE, @LOCATION_CODE | `POPMANAGEMENT/frmExpendables.cs:928` | 이 조사에서 본문 미확인 |
 | `POPMANAGEMENT/frmExpendables.cs:1392` | @DIVISION, @FACTORY_CODE, @PLANT_CODE, @WORKCENTER_CODE, @SYS_LOT_NO, @VIEW_SEQ, @REQ_DATE | `POPMANAGEMENT/frmExpendables.cs:1405` | 이 조사에서 본문 미확인 |
 
-#### frmProduction의 명시적 SP 호출
+### frmProduction의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPMANAGEMENT/frmProduction.cs:152` | @PRODPLAN_DATE, @PRODPLAN_SEQ | `POPMANAGEMENT/frmProduction.cs:163` | 이 조사에서 본문 미확인 |
 
-#### frmRepair의 명시적 SP 호출
+### frmRepair의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPMANAGEMENT/frmRepair.cs:206` | @DIVISION, @PLANT_CODE, @EQUIP_SYS_CD, @SDATE, @EDATE, @CLEAR | `POPMANAGEMENT/frmRepair.cs:217` | 이 조사에서 본문 미확인 |
 
-#### frmMaterialOption의 명시적 SP 호출
+### frmMaterialOption의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPPRINT/frmMaterialOption.cs:159` | @division, @factory_code, @plant_code | `POPPRINT/frmMaterialOption.cs:173` | 이 조사에서 본문 미확인 |
 
-#### frmOpmanBarCode의 명시적 SP 호출
+### frmOpmanBarCode의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
 | `POPPRINT/frmOpmanBarCode.cs:95` | @DIVISION, @PLANT_CODE, @Department_Code | `POPPRINT/frmOpmanBarCode.cs:101` | 이 조사에서 본문 미확인 |
 | `POPPRINT/frmOpmanBarCode.cs:154` | @DIVISION, @PLANT_CODE, @Department_Code | `POPPRINT/frmOpmanBarCode.cs:160` | 이 조사에서 본문 미확인 |
 
-#### frmWorkPrint의 명시적 SP 호출
+### frmWorkPrint의 명시적 SP 호출
 
 | 호출 위치 | 호출부 인수 단서 | 결과 소비 지점 | 저장소 정의·기록된 변경 대상 |
 |---|---|---|
@@ -719,7 +707,7 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 | `POPPRINT/frmWorkPrint.cs:3040` | @division, @factory_code, @plant_code, @order_no, @order_seqno, @prodplan_dateseq | `POPPRINT/frmWorkPrint.cs:3073` | `SQL/FIX_SP_POP_COM_REPORT_03_LIST_20261007.sql:1` · `SQL/ROLLBACK_SP_POP_COM_REPORT_03_LIST_20261007.sql:1` / 복수 스크립트, 설치본 미확정 |
 | `POPPRINT/frmWorkPrint.cs:3367` | @FACTORY_CODE, @ORDER_NO, @ORDER_HISTNO, @ORDER_SEQNO, @OPMAN_CODE | `POPPRINT/frmWorkPrint.cs:3385` | `SQL/FIX_SP_POP_PRINT_CNT_IUD_20260930.sql:34` · `SQL/ROLLBACK_SP_POP_PRINT_CNT_IUD_20260930.sql:6` / 복수 스크립트, 설치본 미확정 |
 
-### 남은 인수 질문
+## 남은 인수 질문
 
 1. 사업장별 발주입고 일괄과 ESCO 후처리에 사용하는 기존 SP 버전, 실행 계정/권한, 재실행 판단에 사용하는 전표키와 실패 결과셋을 담은 비운영 계약 자료가 있는가?
 2. 과거 공장이송출고 및 출하의 숨김 완료·완료삭제를 현재 여는 다른 메뉴가 있는가? 있다면 작업장과 진입 순서는 무엇인가?
@@ -729,13 +717,13 @@ Spring의 향후 연결 단위는 호출 이름, 호출 컨텍스트(POP/ERP), �
 
 [[29-운영-POP-기능명세]] · [[30-Spring-API-명세]]
 
-### 2026-11-26 통합 검증
+## 2026-11-26 통합 검증
 
 관리 메뉴의 원본 소모품 타일은 ‘소모품 요청’이며 이미지·라벨·배경 모두 같은 frmExpendables를 연다. 전환 화면도 같은 타일에서 소모품 목록, 신청재고, 최근 1개월 신청내역 탭으로 이동한다. 반납은 신청재고의 행에서 처리한다. 원본 근거는 MainMenu/frmMenu.Designer.cs 1223–1246행, frmMenu.cs 446–452·820–824행이다.
 
 출하의 종이 발행은 인증된 세션에 적용된 Printer2를 쓴다. 확정된 전표의 수동 미리보기 닫기, PDF 저장, 실제 제출을 분리했다. 저장 이후의 자동 출력 실패는 이미 확정한 출하를 되돌리지 않는다. 합성 Spring·Chrome에서 종이/이메일 발송 구분, 미리보기 취소, 장치 미설정, 수동 제출 응답 유실 후 재시도, 동일·상이 본문 동시 요청과 출하 취소를 검증했다. 실장치 출력과 운영 기록 대사는 남았다. 상세 호출 계약은 전환 레포 docs/shipping-statement-print.md에 있다.
 
-### 사원번호 출력과 추가 인증
+## 사원번호 출력과 추가 인증
 
 인쇄 두 번째 타일의 사원번호 출력은 폼 진입 때마다 사용제한 대화상자를 연다. 원본 MainMenu/frmMenu.cs 891–906, POPSYS/frmPassWord.cs 77–114, 190–230에 근거한다. 비밀번호 불일치 시 입력을 지우고 다시 입력한다. 단말 역할이나 로그인 암호로 추가 인증을 자동 통과시키지 않는다.
 
@@ -745,7 +733,7 @@ Spring은 선택 행에 맞춰 원본 Designer 기준 A4 페이지를 생성한�
 
 원본 Preview 창에서는 Print...와 Quick Print가 별도이며 Save, Page Setup, 내보내기, 메일 명령도 존재한다. 웹에서 확인한 동선은 실제 합성 제출, 확대/축소, 페이지 이동, 닫기이다. 원본 PRNX의 메모리 저장·재열기는 확인했다. 일반 인쇄 대화상자·저장 위치·페이지 변경·메일 연결 및 미연결 명령 표시 방식은 현장 결정 대기다. 스풀러와 운영 DB를 호출하지 않는다.
 
-#### 2026-11-26 폼 화면 증빙
+### 2026-11-26 폼 화면 증빙
 
 [원본·웹 좌우 대조와 실측 좌표](</E:/ajk/devgit/shinjin/.team/screen-review/web-parity/RFID-관리-화면대조.md>)를 참조한다. 원본 관리 3폼과 RFID 9폼, 최종조회 2행 같은 상태를 비교했다.
 
@@ -753,7 +741,7 @@ Spring은 선택 행에 맞춰 원본 Designer 기준 A4 페이지를 생성한�
 
 2026-11-26 15179 공개판. 원본 frmMenu.Designer.cs 1413의 타일명은 사원번호 인쇄, frmMenu.cs 906의 자식 제목은 사원번호 출력이다. 정상 로그인 뒤 추가 암호를 확인하고 사업장·부서·사원을 선택해 QR/Code128 미리보기를 열었다. 작업지시서는 작업반 전체 → 조회 → 행 선택 → 출력 양식 → 실제 PDF 응답까지 양쪽 화면 크기에서 검증했다. 1024×768·1584×1024의 실제 캡처는 원본 분석 저장소 .team/menu-screen/15179-current 아래에 있다. 물리·합성 제출은 꺼진 공개 설정이며, 사원 추가암호는 로그인용 0000을 거절한다.
  
-#### 작업지시서와 사원번호 조회 화면의 표시·터치
+### 작업지시서와 사원번호 조회 화면의 표시·터치
 
 기존 POP의 인쇄 메뉴에서 작업지시서는 `frmWorkPrint`, 사원번호 인쇄는 비밀번호 확인 뒤 `frmOpmanBarCode`를 연다. 재고 라벨 패널은 Designer에서 숨김이다. 인쇄 메뉴에는 위 두 활성 화면만 제공한다. 테스트 자료는 Spring 프로파일에서만 공급한다.
 
@@ -767,10 +755,18 @@ Spring은 선택 행에 맞춰 원본 Designer 기준 A4 페이지를 생성한�
 
 사원 미리보기에는 원본 툴바의 메뉴·아이콘을 보존한다. 문서 열기/저장·Print...·장치 설정·외부 내보내기/메일은 웹에서 연결 대기이며, 연결된 명령은 문서 확대/축소·쪽 이동·닫기·창 확대이다. Quick Print는 합성 제출을 명시한 독립 검증에서만 사용할 수 있다. 기본 미리보기는 물리 장치나 합성 인쇄 원장에 제출하지 않는다.
 
-### 11월 26일 RFID 숫자 입력 및 조건별 인쇄 검수
+## 11월 26일 RFID 숫자 입력 및 조건별 인쇄 검수
 
 공개 POP A에서 팔레트 매칭 시 숫자 키보드의 8자리 제한, 한 자리/전체 삭제, 취소와 부모 복귀를 검증했다. 사진과 전송 결과는 가상 카메라가 연결된 격리 합성 데이터 기준이다. 작업지시서 네 양식은 7·8행 및 혼합 그룹 등 12가지 입력, 총 18쪽의 쪽 나뉨·지시번호·바코드를 원본과 비교했다. [RFID 검수](file:///E:/ajk/devgit/shinjin/.rework-visual-qa/rfid-wait-followup/handoff.md) · [PDF 비교](file:///E:/ajk/devgit/shinjin/.rework-visual-qa/conditional-reports/page-check.log).
 
-## ⚠️ 주의사항
+### 재고이동 위치 재스캔
 
-## 🔗 참고
+물류 → 재고이동 → 입고 창고 → 행 추가의 재고 선택창에서 미등록 위치를 스캔해 안내를 닫으면 위치 입력란으로 포커스가 돌아간다. 1280×800, 1366×768, 1024×768에서 재터치 없이 다음 위치를 스캔했다. 격리 장부에서 저장 취소 시 전후 상태 일치, 승인 시 이동 1건 및 잔량 −1/+1, 다시 열어 수량·위치 일치를 확인했다. [위치 포커스와 저장 검수](file:///E:/ajk/devgit/shinjin/.rework-visual-qa/logistics-stock-parent/handoff.md)
+
+### 공장이송출고 수동 미리보기 합계 위치
+
+원본 rptOutputList에서 마지막 쪽에 예약하는 합계 표 높이 30.20835를 적용했다. 한 줄 품목 24행은 합계가 같은 쪽에, 25행은 합계가 다음 쪽에 표시된다. 원본 PDF 15개 전표의 23쪽과 쪽별 행·합계 유무를 대조했다. 출하 거래명세서도 문서별 분할은 확인했으나 원본의 공급자·공급받는자 보관용 두 부, 등록번호·공급가·세액 필드는 추가 이관 대상이다. [출고목록·출하 보고서 비교](file:///E:/ajk/devgit/shinjin/.rework-output-list-compare/handoff.md)
+
+#### 출하 거래명세서의 두 보관용
+
+별도 합성 데이터셋 `shipping-statement-example.json`을 지정하면 출하 완료 조회에서 선택한 각 문서에 공급받는자 보관용과 인수증이 나온다. 거래처 원본 두 행, 전표 일련번호, 발주량·출하량·단가·공급가액·세액을 필드 그대로 바인딩한다. 세액과 공급가액은 제공된 값이다. 15행마다 두 부에 각각 페이지 소계를 쓰고 문서 총계를 반복한다. 17행·2문서 3쪽을 원본 PDF와 비교해 양쪽 상세행·필드·합계를 확인했다. 지정된 자료가 불완전한 전표는 PDF 422이며 상태와 출력 이력은 유지한다. 인영, 실물 여백, 긴 문구의 줄바꿈과 운영 SP 내부 산식은 별도 검수 대상이다. [원본 양식과 PDF 대조](file:///E:/ajk/devgit/shinjin/.rework-shipping-statement-increment/handoff.md)
